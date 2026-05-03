@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<components>
+    <component id="a" class="tests.cycle.A">
+        <constructor-arg ref="b" />
+    </component>
+
+    <component id="b" class="tests.cycle.B">
+        <constructor-arg ref="c" />
+    </component>
+
+    <component id="c" class="tests.cycle.C">
+        <constructor-arg ref="a" />
+    </component>
+</components>

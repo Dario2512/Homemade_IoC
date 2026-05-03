@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<components>
+    <!-- Movie example -->
+    <component id="networkCommunicator" class="examples.movie.NetworkCommunicator" />
+
+    <component id="databaseAccess" class="examples.movie.DatabaseAccess">
+        <constructor-arg ref="networkCommunicator" />
+    </component>
+
+    <component id="movieFinderA" class="examples.movie.MovieFinderImplA" primary="true">
+        <constructor-arg ref="databaseAccess" />
+    </component>
+
+    <component id="movieFinderB" class="examples.movie.MovieFinderImplB">
+        <constructor-arg ref="databaseAccess" />
+    </component>
+
+    <component id="movieLister" class="examples.movie.MovieLister" />
+
+    <!-- setter-injected movie lister -->
+    <component id="movieListerSetter" class="examples.movie.MovieListerSetter">
+        <property name="finder" ref="movieFinderA" />
+    </component>
+
+    <!-- Notification example -->
+    <component id="templateRenderer" class="examples.notify.TemplateRendererImpl" />
+
+    <component id="emailSender" class="examples.notify.EmailSender" primary="true">
+        <constructor-arg ref="templateRenderer" />
+    </component>
+
+    <component id="smsSender" class="examples.notify.SmsSender">
+        <constructor-arg ref="templateRenderer" />
+    </component>
+
+    <component id="notifier" class="examples.notify.Notifier" />
+</components>
